@@ -1,6 +1,7 @@
 ---
 import { Image, getImage } from 'astro:assets';
 import BaseLayout from './BaseLayout.astro';
+import Episode from '@/components/Episode.astro';
 import Breadcrumb from '@/components/Breadcrumb.astro';
 import AuthorCard from '@/components/AuthorCard.astro';
 import ArticleCard from '@/components/ArticleCard.astro';
@@ -70,6 +71,7 @@ const articleLd = {
   title={data.title}
   description={data.description}
   ogType="article"
+  noindex={data.draft}
   ogImage={ogImage}
   publishedTime={isoDate(data.pubDate)}
   modifiedTime={isoDate(data.updatedDate)}
@@ -94,7 +96,7 @@ const articleLd = {
       </div>
       <div class="container container--narrow article__cover">
         {
-          cover ? (
+          data.video?.youtube ? <Episode article={article} player /> : cover ? (
             <Image
               src={cover}
               alt={coverAlt}
@@ -114,6 +116,7 @@ const articleLd = {
 
     <div class="container container--narrow article__body">
       {showSection && MEDICAL_VISUALS.section === 'before' && <MedicalVisual visual={medical} />}
+      {data.video && <Episode article={article} />}
       <div class="prose">
         {data.category === 'hyperbaric-oxygen' && article.id !== 'hbot-introduction' && (
           <p>第一次了解高壓氧？先讀<a href="/articles/hbot-introduction/">高壓氧治療總覽與入門導讀</a>，認識原理、治療流程與注意事項。</p>
@@ -122,6 +125,7 @@ const articleLd = {
       </div>
       {showSection && MEDICAL_VISUALS.section === 'after' && <MedicalVisual visual={medical} />}
 
+      {data.video && <p><a class="btn" href={doctor.social.facebook.url}>追蹤程皓醫師的 Facebook</a>　<a href="/videos/">看更多衛教影音</a></p>}
       <Callout tone="neutral" icon="info" class="article__disclaimer">
         <p>
           {data.contentOrigin === 'social' && '本文整理自程皓醫師公開發表的社群內容，經重新排版與潤飾以利閱讀；醫療觀點以原文為準。'}內容為一般衛教資訊，無法取代實際診察，治療方式會依個別情況有所不同。

@@ -35,6 +35,11 @@ const articles = defineCollection({
       /** 主要給醫療同業閱讀 */
       forProfessionals: z.boolean().default(false),
       draft: z.boolean().default(false),
+      video: z.object({
+        series: z.string(), ep: z.string(), point: z.string(),
+        youtube: z.string().regex(/^[a-zA-Z0-9_-]{11}$/).optional(),
+        chart: z.array(z.tuple([z.string(), z.number().nonnegative(), z.number().positive()])).optional(),
+      }).optional(),
     }),
 });
 

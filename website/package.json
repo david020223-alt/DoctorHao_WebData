@@ -6,6 +6,7 @@
   "description": "程皓醫師個人專業網站（聯新國際醫院 運動醫學科）",
   "scripts": {
     "dev": "node scripts/astro.mjs dev",
+    "media:import": "node scripts/media-import.mjs",
     "build": "node scripts/astro.mjs build",
     "preview": "node scripts/astro.mjs preview",
     "check": "node scripts/astro.mjs check",

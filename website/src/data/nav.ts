@@ -20,7 +20,7 @@ export const primaryNav: NavItem[] = [
     label: '程皓醫師專欄',
     short: '程皓醫師專欄',
     href: '/articles/',
-    children: categoryList.map((c) => ({ label: c.name, href: c.path })),
+    children: [{ label: '衛教影音', href: '/videos/' }, ...categoryList.map((c) => ({ label: c.name, href: c.path }))],
   },
 ];
 
@@ -45,7 +45,7 @@ export const mobileNavGroups = [
   },
   {
     heading: '程皓醫師專欄',
-    items: [{ label: '專欄總覽', href: '/articles/' }, ...categoryList.map((c) => ({ label: c.name, href: c.path }))],
+    items: [{ label: '專欄總覽', href: '/articles/' }, { label: '衛教影音', href: '/videos/' }, ...categoryList.map((c) => ({ label: c.name, href: c.path }))],
   },
 ];
 
@@ -56,7 +56,7 @@ export const footerNav = {
     { label: 'BMA 骨髓再生修復治療', href: '/bma/' },
     { label: '醫療體重管理', href: '/weight-management/' },
   ],
-  articles: [{ label: '專欄總覽', href: '/articles/' }, ...categoryList.map((c) => ({ label: c.name, href: c.path }))],
+  articles: [{ label: '專欄總覽', href: '/articles/' }, { label: '衛教影音', href: '/videos/' }, ...categoryList.map((c) => ({ label: c.name, href: c.path }))],
   about: [
     { label: '關於程皓醫師', href: '/about/' },
     { label: '門診時間及預約', href: '/clinic/' },

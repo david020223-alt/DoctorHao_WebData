@@ -2,6 +2,10 @@
 
 版本規則見 `docs/06-design-versions.md`。每個版本對應 git tag `design-vX.Y.Z`。
 
+## design-v1.9.0（預覽）
+
+新增衛教影音索引、短片播放器、研究數據圖表與粉專導流。影片草稿只在開發模式或 MEDIA_PREVIEW=1 顯示。
+
 ## design-v1.8.0 — 2026-10-13
 
 - 新增 Cloudflare 私人閱讀統計：每頁瀏覽、前景有效停留、正文閱讀深度、來源分類及門診／延伸閱讀點擊。

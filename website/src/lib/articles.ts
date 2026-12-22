@@ -4,7 +4,8 @@ import type { CategoryId } from '@/data/categories';
 export type Article = CollectionEntry<'articles'>;
 
 export async function getPublishedArticles(): Promise<Article[]> {
-  const all = await getCollection('articles', ({ data }) => !data.draft);
+  const all = await getCollection('articles', ({ data }) =>
+    !data.draft || (!!data.video && (import.meta.env.DEV || process.env.MEDIA_PREVIEW === '1')));
   return all.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
 }
 

@@ -1,0 +1,39 @@
+---
+import type { Article } from '@/lib/articles';
+import { doctor } from '@/data/doctor';
+interface Props { article: Article; player?: boolean }
+const { article, player } = Astro.props;
+const v = article.data.video!;
+---
+{player && v.youtube ? (
+  <div class="film">
+    <iframe loading="lazy" title={article.data.title} allowfullscreen
+      referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture"
+      src={'https://www.youtube-nocookie.com/embed/' + v.youtube}></iframe>
+    <a href={'https://www.youtube.com/shorts/' + v.youtube}>在 YouTube 開啟</a>
+  </div>
+) : (
+  <aside class="episode" aria-label="本集重點">
+    <strong>{article.data.draft && '預覽草稿 · '}{v.series}　{v.ep}</strong>
+    <p>{v.point}</p>
+    {v.chart?.map(([name,n,d]) => (
+      <div class="metric">
+        <span>{name}</span><b>{Math.round(n/d*100)}%　{n} / {d} 人</b>
+        <div><i style={{width: (100*n/d)+'%'}}></i></div>
+      </div>
+    ))}
+    {v.chart?.length && <small>各項以回報該結果的人數為分母，詳見下方研究說明。</small>}
+    <footer><a href={doctor.social.facebook.url}>追蹤 Facebook 粉專 ↗</a><a href="/videos/">所有影音</a></footer>
+  </aside>
+)}
+<style>
+.film{text-align:center;background:#071b35;border-radius:18px;padding:12px}
+.film iframe{display:block;margin:auto;border:0;width:min(100%,41vh);aspect-ratio:9/16}
+.film a{display:inline-block;color:white;padding-top:.6rem}
+.episode{background:#eff7f8;color:#102e47;padding:clamp(18px,4vw,36px);border-radius:18px;margin-bottom:2rem}
+strong{color:#116667}p{font-size:1.15rem;margin:.6rem 0 1.3rem;line-height:1.8}
+.metric{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:16px}
+.metric div{width:100%;background:#d4e4e9;border-radius:8px}i{display:block;height:10px;background:#127577;border-radius:8px}
+footer{display:flex;gap:18px;flex-wrap:wrap;margin-top:20px}
+a{font-weight:700;text-decoration:underline;color:#135977}
+</style>

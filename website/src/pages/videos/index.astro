@@ -1,0 +1,47 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getPublishedArticles } from '@/lib/articles';
+import { doctor } from '@/data/doctor';
+import { Image } from 'astro:assets';
+const videos = (await getPublishedArticles()).filter(a => a.data.video);
+---
+<BaseLayout title="衛教影音" description="程皓醫師從球場案例解說運動傷害、復健與體重管理。看短片、讀完整衛教，或追蹤 Facebook 粉專。" noindex={!videos.length || videos.some(a=>a.data.draft)}>
+  <div class="container container--narrow hub">
+    <header>
+      <small>程皓醫師　/　好動人生</small>
+      <h1>衛教影音</h1>
+      <p>從球場到診間，短片裡沒講完的細節都在這裡。</p>
+      <nav><a class="btn" href={doctor.social.facebook.url}>追蹤 Facebook 粉專 ↗</a><a class="btn btn--secondary" href="/articles/">官網衛教專欄</a></nav>
+    </header>
+    {!videos.length && <p>新集數準備中。歡迎先到<a href="/articles/">專欄閱讀完整衛教</a>。</p>}
+    {videos.map(({id,data})=>(
+      <a class="entry" data-episode={id} href={'/articles/'+id+'/'}>
+        {data.cover && <Image src={data.cover} alt={data.coverAlt || ''} width={640} height={336} />}
+        <div>
+          <small>{data.draft && '預覽 · '}{data.video!.series}　{data.video!.ep}</small>
+          <h2>{data.title}</h2>
+          <strong>{data.video!.youtube ? '看影片與圖文' : '閱讀完整圖文'} →</strong>
+        </div>
+      </a>
+    ))}
+  </div>
+</BaseLayout>
+<script>
+  const source = new URLSearchParams(location.search).get('utm_source');
+  if (source && ['facebook','instagram','youtube','tiktok'].includes(source)) {
+    document.querySelectorAll<HTMLAnchorElement>('a[data-episode]').forEach(a=>{
+      const url = new URL(a.href);
+      url.search = new URLSearchParams({utm_source:source,utm_medium:'social',utm_campaign:a.dataset.episode!,utm_content:'profile'}).toString();
+      a.href=url.href;
+    });
+  }
+</script>
+<style>
+.hub{padding-block:clamp(32px,6vw,80px)}
+header{margin-bottom:36px}nav{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+small,strong{color:#0e6b6e;font-weight:700}
+h1{margin:.4em 0}h2{font-size:clamp(1.15rem,3vw,1.5rem);line-height:1.45;margin:.5em 0}
+.entry{display:grid;grid-template-columns:40% 1fr;align-items:center;gap:1.4rem;padding:24px 0;border-top:1px solid #d4e1e4;color:#103555;text-decoration:none}
+.entry:hover h2{text-decoration:underline}img{border-radius:12px;width:100%;height:auto}
+@media(max-width:620px){.entry{grid-template-columns:1fr;gap:1rem}}
+</style>
