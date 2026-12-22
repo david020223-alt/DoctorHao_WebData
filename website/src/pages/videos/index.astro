@@ -28,7 +28,7 @@ const videos = (await getPublishedArticles()).filter(a => a.data.video);
 </BaseLayout>
 <script>
   const source = new URLSearchParams(location.search).get('utm_source');
-  if (source && ['facebook','instagram','youtube','tiktok'].includes(source)) {
+  if (source && ['facebook','instagram','youtube','tiktok','threads'].includes(source)) {
     document.querySelectorAll<HTMLAnchorElement>('a[data-episode]').forEach(a=>{
       const url = new URL(a.href);
       url.search = new URLSearchParams({utm_source:source,utm_medium:'social',utm_campaign:a.dataset.episode!,utm_content:'profile'}).toString();
