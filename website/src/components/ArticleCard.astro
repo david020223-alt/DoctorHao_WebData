@@ -27,7 +27,10 @@ const cover = data.cover ?? generatedArticleCover(article.id);
 <article class:list={['acard card card--link', `acard--${variant}`]}>
   <a href={href} class="acard__media" tabindex="-1" aria-hidden="true">
     {
-      cover ? (
+      data.episode ? (
+        <img src={'https://i.ytimg.com/vi/' + data.episode.youtubeId + '/hqdefault.jpg'}
+          width="480" height="360" alt="" loading={loading} decoding="async" class="acard__img" />
+      ) : cover ? (
         <Image
           src={cover}
           alt=""

@@ -2,7 +2,7 @@
 title: 小腿肌撕裂傷（網球腿）：怎麼發生、多久會好、如何治療
 description: 小腿肌撕裂傷是常見的運動傷害，常發生在未充分熱身的變向或衝刺。程皓醫師以 NBA 球員為例，說明腓腸肌與比目魚肌、平均癒合時間，以及增生治療搭配訓練的角色。
 category: sports-injury
-tags: [muscle, tendon, sports-injury]
+tags: [star-injuries, muscle, tendon, sports-injury]
 pubDate: 2023-12-03
 updatedDate: 2026-09-09
 sources:

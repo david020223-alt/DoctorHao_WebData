@@ -1,0 +1,28 @@
+---
+import type { Article } from '@/lib/articles';
+interface Props { episode: NonNullable<Article['data']['episode']>; title: string }
+const { episode, title } = Astro.props;
+const { number, youtubeId, seconds, summary } = episode;
+---
+<section class="episode" aria-label="本集影片">
+  <iframe title={title} width="315" height="560" src={'https://www.youtube-nocookie.com/embed/' + youtubeId + '?playsinline=1&rel=0'}
+    referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+  <div class="notes">
+    <strong>球星急診室　EP{String(number).padStart(2, '0')}　／　{Math.round(seconds)} 秒</strong>
+    <p>{summary}</p>
+    <a href="#episode-text">閱讀本集圖解 ↓</a>
+    <a href={'https://www.youtube.com/shorts/' + youtubeId}>在 YouTube 觀看 ↗</a>
+    <nav aria-label="球星系列"><a href="/articles/star-er/">球星急診室</a><a href="/articles/star-injuries/">球星傷病</a></nav>
+  </div>
+</section>
+<div id="episode-text"></div>
+<style>
+  .episode{display:grid;grid-template-columns:minmax(0, 315px) 1fr;align-items:center;gap:clamp(1rem,4vw,3rem);padding:clamp(1rem,3vw,2rem);border-radius:var(--r-xl);color:white;background:linear-gradient(125deg,#102139,#103d49)}
+  iframe{display:block;width:100%;max-width:min(315px,39vh);height:auto;aspect-ratio:9/16;margin:auto;border:0;border-radius:14px;background:#091724}
+  strong{color:#ffdc80;font-size:.95rem;letter-spacing:.04em}
+  .notes p{color:white;font-size:clamp(1.06rem,2vw,1.28rem);line-height:1.8;margin:1rem 0}
+  .notes a{display:block;color:#b3f7ea;text-underline-offset:.28em;padding:.56rem 0}
+  nav{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1rem;border-top:1px solid #ffffff45}
+  #episode-text{scroll-margin-top:7rem}
+  @media(max-width:680px){.episode{grid-template-columns:1fr}.notes p{margin:.4rem 0}}
+</style>

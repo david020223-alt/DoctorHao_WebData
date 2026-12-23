@@ -2,7 +2,7 @@
 title: 半月板撕裂是怎麼造成的？從 Embiid 的膝傷談典型受傷機制
 description: 半月板最典型的受傷方式是垂直落地時合併膝蓋扭轉。程皓醫師以 Joel Embiid 的膝傷為例，說明受傷機轉的判讀，以及依撕裂範圍考慮注射或手術的原則。
 category: sports-injury
-tags: [knee, sports-injury]
+tags: [star-injuries, knee, sports-injury]
 pubDate: 2024-02-02
 updatedDate: 2026-09-09
 sources:

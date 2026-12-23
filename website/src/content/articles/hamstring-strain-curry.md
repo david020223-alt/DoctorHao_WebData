@@ -2,7 +2,7 @@
 title: 腿後肌拉傷怎麼處理？從 Curry 的季後賽傷勢看三階段處理與回場時間
 description: 腿後肌拉傷的典型受傷機制、急性期到回歸賽場的三階段處理、各級拉傷的回場時間預估，以及為什麼帶傷上陣再傷率很高。程皓醫師以 Stephen Curry 的傷勢為例說明。
 category: sports-injury
-tags: [muscle, tendon, sports-injury]
+tags: [star-injuries, muscle, tendon, sports-injury]
 pubDate: 2025-05-07
 updatedDate: 2026-09-09
 sources:

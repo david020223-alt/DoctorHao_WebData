@@ -2,7 +2,7 @@
 title: 運動員與血栓：NBA 球星接連因血栓報銷，淺談常見原因與預防
 description: 高強度訓練、脫水、長途飛行、受傷後活動減少都可能誘發深層靜脈血栓。程皓醫師整理運動員血栓的高風險族群、容易被誤認為運動傷害的警訊、預防方法與治療原則。
 category: sports-injury
-tags: [sports-injury]
+tags: [star-injuries, sports-injury]
 pubDate: 2025-03-26
 updatedDate: 2026-09-09
 sources:

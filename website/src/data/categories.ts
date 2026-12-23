@@ -1,4 +1,4 @@
-export type CategoryId = 'sports-injury' | 'weight-management' | 'training' | 'hyperbaric-oxygen';
+export type CategoryId = 'star-er' | 'star-injuries' | 'sports-injury' | 'weight-management' | 'training' | 'hyperbaric-oxygen';
 
 export interface Category {
   id: CategoryId;
@@ -18,6 +18,22 @@ export const categories: Record<CategoryId, Category> = {
     description: '運動恢復、傷口修復、醫美相關治療、突發性聽力損失、腦傷與潛水減壓病的評估及治療觀念。',
     path: '/articles/hyperbaric-oxygen/',
     tone: 'teal',
+  },
+  'star-er': {
+    id: 'star-er',
+    name: '球星急診室',
+    shortName: '球星急診室',
+    description: '先看一分鐘短片，再用圖解看懂球場上的受傷動作、治療選擇與回場條件。',
+    path: '/articles/star-er/',
+    tone: 'teal',
+  },
+  'star-injuries': {
+    id: 'star-injuries',
+    name: '球星傷病',
+    shortName: '球星傷病',
+    description: '從球員案例讀懂運動醫學。依傷勢查找專欄，了解哪些症狀該就醫、哪些條件會影響復出。',
+    path: '/articles/star-injuries/',
+    tone: 'amber',
   },
   'sports-injury': {
     id: 'sports-injury',

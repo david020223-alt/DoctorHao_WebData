@@ -6,6 +6,7 @@ import AuthorCard from '@/components/AuthorCard.astro';
 import ArticleCard from '@/components/ArticleCard.astro';
 import Callout from '@/components/Callout.astro';
 import Icon from '@/components/Icon.astro';
+import Episode from '@/components/Episode.astro';
 import CategoryCover from '@/components/CategoryCover.astro';
 import MedicalVisual from '@/components/MedicalVisual.astro';
 import { getMedicalVisual } from '@/lib/medical-visuals';
@@ -62,6 +63,15 @@ const articleLd = {
   publisher: { '@type': 'Person', name: doctor.displayName },
   mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).toString(),
   articleSection: cat.name,
+  video: data.episode ? {
+    '@type': 'VideoObject',
+    name: data.title, description: data.description,
+    thumbnailUrl: 'https://i.ytimg.com/vi/' + data.episode.youtubeId + '/hqdefault.jpg',
+    uploadDate: isoDate(data.pubDate),
+    duration: 'PT' + data.episode.seconds + 'S',
+    embedUrl: 'https://www.youtube-nocookie.com/embed/' + data.episode.youtubeId,
+    inLanguage: 'zh-Hant-TW',
+  } : undefined,
   image: ogImage ? new URL(ogImage.src, Astro.site).toString() : undefined,
 };
 ---
@@ -94,7 +104,7 @@ const articleLd = {
       </div>
       <div class="container container--narrow article__cover">
         {
-          cover ? (
+          data.episode ? <Episode episode={data.episode} title={data.title} /> : cover ? (
             <Image
               src={cover}
               alt={coverAlt}

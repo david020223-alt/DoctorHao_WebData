@@ -2,7 +2,7 @@
 title: 跑者膝是什麼？從 Curry 的傷勢談膝前疼痛與髕骨帶
 description: 跑者膝（髕骨股骨疼痛症候群）是非常常見的膝前疼痛，主要原因是過度使用與肌肉張力不平衡。程皓醫師說明處理原則，以及打籃球、跑步膝前痛時為什麼推薦髕骨帶。
 category: sports-injury
-tags: [knee, sports-injury]
+tags: [star-injuries, knee, sports-injury]
 pubDate: 2026-02-03
 updatedDate: 2026-09-09
 sources:

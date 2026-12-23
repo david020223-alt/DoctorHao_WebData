@@ -2,7 +2,7 @@
 title: 阿基里斯腱斷裂還能回來嗎？從 20 年 NBA 數據看回歸率與影響
 description: 阿基里斯腱斷裂後有多少球員能復出、需要多久、表現會有什麼變化？程皓醫師以 Damian Lillard 與 Jayson Tatum 的傷勢為例，整理研究數據與年齡、打法的影響。
 category: sports-injury
-tags: [tendon, ankle-foot, sports-injury]
+tags: [star-injuries, tendon, ankle-foot, sports-injury]
 pubDate: 2025-04-29
 updatedDate: 2026-09-09
 sources:

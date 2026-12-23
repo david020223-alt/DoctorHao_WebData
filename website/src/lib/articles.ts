@@ -9,7 +9,11 @@ export async function getPublishedArticles(): Promise<Article[]> {
 }
 
 export async function getArticlesByCategory(category: CategoryId) {
-  const list = (await getPublishedArticles()).filter((a) => a.data.category === category);
+  const list = (await getPublishedArticles()).filter(({ data }) =>
+    data.category === category ||
+    (category === 'star-injuries' && data.tags.includes('star-injuries')) ||
+    (category === 'sports-injury' && data.category === 'star-er' && data.tags.includes('sports-injury'))
+  );
   // Keep the introductory guide as the entry point, including after future articles are added.
   if (category === 'hyperbaric-oxygen') {
     return [...list.filter((a) => a.id === 'hbot-introduction'), ...list.filter((a) => a.id !== 'hbot-introduction')];

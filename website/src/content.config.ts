@@ -8,7 +8,13 @@ const articles = defineCollection({
     z.object({
       title: z.string(),
       description: z.string().max(200),
-      category: z.enum(['sports-injury', 'weight-management', 'training', 'hyperbaric-oxygen']),
+      episode: z.object({
+        number: z.number().int().positive(),
+        youtubeId: z.string().regex(/^[A-Za-z0-9_-]{11}$/),
+        seconds: z.number().positive(),
+        summary: z.string().min(1),
+      }).optional(),
+      category: z.enum(['star-er', 'star-injuries', 'sports-injury', 'weight-management', 'training', 'hyperbaric-oxygen']),
       contentOrigin: z.enum(['social', 'original']).default('social'),
       tags: z.array(z.string()).default([]),
       /** 原始社群發布日期（若整理自多篇，取最早或最主要一篇） */

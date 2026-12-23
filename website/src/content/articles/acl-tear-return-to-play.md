@@ -2,7 +2,7 @@
 title: 前十字韌帶（ACL）撕裂：從 NBA 球員回歸數據談起，以及落地機制為什麼重要
 description: ACL 撕裂是運動員最害怕的傷之一，但研究顯示 NBA 球員重建手術後回歸率極高。程皓醫師整理研究數據、疲勞與位置的影響，並從 Paul George 的膝傷談膝關節過度伸直與落地機制。
 category: sports-injury
-tags: [knee, sports-injury, training]
+tags: [star-injuries, knee, sports-injury, training]
 pubDate: 2025-03-05
 updatedDate: 2026-09-10
 sources:
