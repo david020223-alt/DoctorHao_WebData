@@ -44,7 +44,9 @@ const cover = data.cover ?? generated;
 const coverAlt = data.cover ? (data.coverAlt ?? '') : generated ? (data.coverAlt ?? `「${data.title}」主題插畫`) : '';
 
 let ogImage;
-if (cover) {
+if (data.episode && !cover) {
+  ogImage = { src: 'https://i.ytimg.com/vi/' + data.episode.youtubeId + '/hqdefault.jpg', width: 480, height: 360, alt: data.title };
+} else if (cover) {
   const og = await getImage({ src: cover, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
   ogImage = { src: og.src, width: 1200, height: 630, alt: data.coverAlt ?? data.title };
 } else if (visual) {

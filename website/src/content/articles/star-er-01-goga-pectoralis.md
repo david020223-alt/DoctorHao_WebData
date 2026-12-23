@@ -82,6 +82,7 @@ Yu 等人的系統性回顧納入 18 篇研究，共 536 人。只有部分研�
 2. [比賽經過｜爭搶地板球時左臂著地](https://nba-info.org/2026/12/20/nba-news/goga-bitadze-injury-update-magic-center-to-miss-rest-of-season-with-ruptured-pec/)
 3. [High-resolution ultrasound and MRI in the evaluation of pectoralis major injuries（2023）](https://pmc.ncbi.nlm.nih.gov/articles/PMC10668934/)
 4. [Yu 等人｜Outcomes and Return to Sport After Pectoralis Major Tendon Repair: A Systematic Review（2019）](https://pubmed.ncbi.nlm.nih.gov/30543493/)
+5. [肩部運動傷害的臨床評估與胸大肌專用 MRI 檢查](https://pmc.ncbi.nlm.nih.gov/articles/PMC10331269/)
 
 影片照片來源：Goga Bitadze Orlando Magic 2025 (cropped) by Daiei Onoguchi, CC BY 4.0 (Wikimedia Commons). [裁切版原圖](https://commons.wikimedia.org/wiki/File:Goga_Bitadze_Orlando_Magic_2025_%28cropped%29.jpg) · [授權條款](https://creativecommons.org/licenses/by/4.0/)
 
